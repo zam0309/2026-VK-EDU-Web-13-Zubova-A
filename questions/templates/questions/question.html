@@ -1,4 +1,5 @@
 {% extends 'core/base.html' %}
+{% load static %}
 {% block title %}{{ question.title }}{% endblock %}
 
 {% block content %}
@@ -16,12 +17,9 @@
     </div>
 </div>
 <hr>
-{% for answer in page %}
-    {% include 'questions/includes/answer_card.html' %}
-{% empty %}
-    <p>Пока нет ни одного ответа к этому вопросу.</p>
-{% endfor %}
-{% include 'core/includes/pagination.html' %}
+<div id="answers" data-page="{{ page.number }}" data-channel="answers:{{ question.pk }}" data-token="{{ token }}" data-url="{{ ws_url }}">
+    {% include 'questions/includes/answers.html' %}
+</div>
 <hr>
 <form method="post" action="{{ request.get_full_path }}">
     {% csrf_token %}
@@ -34,4 +32,11 @@
     <div class="form-text mb-2">Не больше 3000 символов.</div>
     <span {% if not user.is_authenticated %}title="Войдите, чтобы ответить"{% endif %}><button type="submit" class="btn btn-success{% if not user.is_authenticated %} opacity-100{% endif %}" {% if not user.is_authenticated %}disabled{% endif %}>Answer</button></span>
 </form>
+{% endblock %}
+
+{% block scripts %}
+    {% if token %}
+        <script defer src="{% static 'core/js/centrifuge.js' %}"></script>
+        <script defer src="{% static 'core/js/answers.js' %}"></script>
+    {% endif %}
 {% endblock %}
