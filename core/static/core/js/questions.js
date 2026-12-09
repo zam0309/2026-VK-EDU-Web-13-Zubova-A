@@ -18,44 +18,48 @@ async function send(url, data) {
     return result;
 }
 
-for (const vote of document.querySelectorAll('[data-vote]')) {
-    const buttons = vote.querySelectorAll('button');
-    for (const button of buttons) {
-        button.addEventListener('click', async () => {
-            for (const item of buttons) item.disabled = true;
+function bindVotes(root) {
+    for (const vote of root.querySelectorAll('[data-vote]')) {
+        const buttons = vote.querySelectorAll('button');
+        for (const button of buttons) {
+            button.addEventListener('click', async () => {
+                for (const item of buttons) item.disabled = true;
+                try {
+                    const result = await send(vote.dataset.vote, {value: button.value});
+                    vote.querySelector('.fw-bold').textContent = result.rating;
+                } catch (error) {
+                    alert(error.message);
+                } finally {
+                    for (const item of buttons) item.disabled = false;
+                }
+            });
+        }
+    }
+    const boxes = root.querySelectorAll('[data-correct]');
+    for (const box of boxes) {
+        box.addEventListener('change', async () => {
+            const checked = box.checked;
+            const boxes = document.querySelectorAll('[data-correct]');
+            for (const item of boxes) item.disabled = true;
             try {
-                const result = await send(vote.dataset.vote, {value: button.value});
-                vote.querySelector('.fw-bold').textContent = result.rating;
+                const result = await send(box.dataset.correct, {
+                    answer: box.value,
+                    checked: checked ? '1' : '0',
+                });
+                for (const item of boxes) {
+                    if (item === box || result.checked) {
+                        item.checked = item === box && result.checked;
+                        item.closest('.card').classList.toggle('answer-correct', item.checked);
+                    }
+                }
             } catch (error) {
+                box.checked = !checked;
                 alert(error.message);
             } finally {
-                for (const item of buttons) item.disabled = false;
+                for (const item of boxes) item.disabled = false;
             }
         });
     }
 }
 
-const boxes = document.querySelectorAll('[data-correct]');
-for (const box of boxes) {
-    box.addEventListener('change', async () => {
-        const checked = box.checked;
-        for (const item of boxes) item.disabled = true;
-        try {
-            const result = await send(box.dataset.correct, {
-                answer: box.value,
-                checked: checked ? '1' : '0',
-            });
-            for (const item of boxes) {
-                if (item === box || result.checked) {
-                    item.checked = item === box && result.checked;
-                    item.closest('.card').classList.toggle('answer-correct', item.checked);
-                }
-            }
-        } catch (error) {
-            box.checked = !checked;
-            alert(error.message);
-        } finally {
-            for (const item of boxes) item.disabled = false;
-        }
-    });
-}
+bindVotes(document);
