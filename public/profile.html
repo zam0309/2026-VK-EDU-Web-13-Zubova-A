@@ -32,6 +32,7 @@
         <div class="row g-4">
             <div class="col-md-8">
                 <h2 class="mb-3">Settings: Dr. Pepper</h2>
+                <div class="alert alert-danger" role="alert">Не удалось сохранить профиль. Проверьте поля ниже.</div>
                 <form>
                     <div class="row mb-3">
                         <label for="login" class="col-sm-3 col-form-label">Login</label>
@@ -49,8 +50,8 @@
                     <div class="row mb-3">
                         <label for="nickname" class="col-sm-3 col-form-label">NickName</label>
                         <div class="col-sm-9">
-                            <input type="text" class="form-control is-invalid" id="nickname" maxlength="40" value="">
-                            <div class="invalid-feedback">Никнейм не может быть пустым.</div>
+                            <input type="text" class="form-control is-invalid" id="nickname" aria-invalid="true" aria-describedby="nickname-error" maxlength="40" value="">
+                            <div class="invalid-feedback" id="nickname-error">Никнейм не может быть пустым.</div>
                         </div>
                     </div>
                     <div class="row mb-3">
