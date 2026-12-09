@@ -2,8 +2,9 @@
 <header class="border-bottom">
     <div class="container py-3 d-flex flex-wrap align-items-center gap-3">
         <a href="{% url 'index' %}" class="logo">AskPupkin</a>
-        <form class="header-search" role="search">
-            <input type="search" name="q" class="form-control" placeholder="Поиск">
+        <form class="header-search position-relative" role="search" data-search="{% url 'search' %}">
+            <input type="search" name="q" class="form-control" placeholder="Поиск" aria-label="Поиск" autocomplete="off" maxlength="100">
+            <div class="list-group position-absolute top-100 start-0 end-0 z-3" aria-live="polite" hidden></div>
         </form>
         {% if user.is_authenticated %}
             <a href="{% url 'ask' %}" class="btn btn-success">ASK!</a>

@@ -1,4 +1,6 @@
 from django.conf import settings
+from django.contrib.postgres.indexes import GinIndex
+from django.contrib.postgres.search import SearchVector
 from django.core.validators import RegexValidator
 from django.db import models
 from django.db.models import Count, OuterRef, Subquery, Sum
@@ -7,10 +9,12 @@ from django.urls import reverse
 
 
 class TagManager(models.Manager):
-    def popular(self):
-        return self.annotate(questions_count=Count('questions')).filter(
+    def popular(self, since):
+        return self.annotate(questions_count=Count(
+            'questions', filter=models.Q(questions__created_at__gte=since)
+        )).filter(
             questions_count__gt=0
-        ).order_by('-questions_count', 'name')[:5]
+        ).order_by('-questions_count', 'name')[:10]
 
 
 class QuestionManager(models.Manager):
@@ -75,7 +79,10 @@ class Question(models.Model):
     class Meta:
         verbose_name = 'Вопрос'
         verbose_name_plural = 'Вопросы'
-        indexes = [models.Index(fields=['-created_at', '-id'])]
+        indexes = [
+            models.Index(fields=['-created_at', '-id']),
+            GinIndex(SearchVector('title', 'text', config='russian'), name='question_search'),
+        ]
 
     def __str__(self):
         return self.title
