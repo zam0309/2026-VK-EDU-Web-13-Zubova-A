@@ -8,8 +8,9 @@
 </p>
 <h3 class="mt-4">Best Members</h3>
 <ul class="list-unstyled">
-    <li class="mb-2"><a href="#">Пифагор</a></li>
-    <li class="mb-2"><a href="#">Евклид</a></li>
-    <li class="mb-2"><a href="#">Леонард Эйлер</a></li>
-    <li class="mb-2"><a href="#">Софья Ковалевская</a></li>
+    {% for member in best_members %}
+        <li class="mb-2 text-primary">{{ member }}</li>
+    {% empty %}
+        <li>Пока нет участников за эту неделю.</li>
+    {% endfor %}
 </ul>
