@@ -29,6 +29,7 @@
             <div class="col-md-8">
                 <h2 class="mb-3">Registration</h2>
                 <p class="text-danger">Sorry, this email address already registered!</p>
+                <div class="alert alert-danger" role="alert">Не удалось зарегистрироваться. Проверьте поля ниже.</div>
                 <form>
                     <div class="row mb-3">
                         <label for="login" class="col-sm-3 col-form-label">Login</label>
@@ -40,8 +41,8 @@
                     <div class="row mb-3">
                         <label for="email" class="col-sm-3 col-form-label">Email</label>
                         <div class="col-sm-9">
-                            <input type="email" class="form-control is-invalid" id="email" maxlength="254">
-                            <div class="invalid-feedback">Вы ввели невалидный email.</div>
+                            <input type="email" class="form-control is-invalid" id="email" aria-invalid="true" aria-describedby="email-error" maxlength="254">
+                            <div class="invalid-feedback" id="email-error">Вы ввели невалидный email.</div>
                         </div>
                     </div>
                     <div class="row mb-3">
@@ -60,8 +61,8 @@
                     <div class="row mb-3">
                         <label for="password2" class="col-sm-3 col-form-label">Repeat password</label>
                         <div class="col-sm-9">
-                            <input type="password" class="form-control is-invalid" id="password2" maxlength="128">
-                            <div class="invalid-feedback">Пароли не совпадают.</div>
+                            <input type="password" class="form-control is-invalid" id="password2" aria-invalid="true" aria-describedby="password2-error" maxlength="128">
+                            <div class="invalid-feedback" id="password2-error">Пароли не совпадают.</div>
                         </div>
                     </div>
                     <div class="row mb-3">

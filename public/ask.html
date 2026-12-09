@@ -28,6 +28,7 @@
         <div class="row g-4">
             <div class="col-md-8">
                 <h2 class="mb-3">New Question</h2>
+                <div class="alert alert-danger" role="alert">Не удалось опубликовать вопрос. Проверьте поля ниже.</div>
                 <form>
                     <div class="row mb-3">
                         <label for="title" class="col-sm-3 col-form-label">Title</label>
@@ -39,8 +40,8 @@
                     <div class="row mb-3">
                         <label for="text" class="col-sm-3 col-form-label">Text</label>
                         <div class="col-sm-9">
-                            <textarea class="form-control is-invalid" id="text" rows="8" maxlength="5000"></textarea>
-                            <div class="invalid-feedback">Текст вопроса не может быть пустым.</div>
+                            <textarea class="form-control is-invalid" id="text" aria-invalid="true" aria-describedby="text-error" rows="8" maxlength="5000"></textarea>
+                            <div class="invalid-feedback" id="text-error">Текст вопроса не может быть пустым.</div>
                             <div class="form-text">Не больше 5000 символов.</div>
                         </div>
                     </div>

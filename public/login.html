@@ -29,11 +29,13 @@
             <div class="col-md-8">
                 <h2 class="mb-3">Log In</h2>
                 <p class="text-danger">Sorry, wrong login or password!</p>
+                <div class="alert alert-danger" role="alert">Не удалось войти. Проверьте логин и пароль.</div>
                 <form>
                     <div class="row mb-3">
                         <label for="login" class="col-sm-3 col-form-label">Login</label>
                         <div class="col-sm-9">
-                            <input type="text" class="form-control" id="login" maxlength="30" placeholder="Enter your login here">
+                            <input type="text" class="form-control is-invalid" id="login" aria-invalid="true" aria-describedby="login-error" maxlength="30" placeholder="Enter your login here">
+                            <div class="invalid-feedback" id="login-error">Введите логин.</div>
                         </div>
                     </div>
                     <div class="row mb-3">
