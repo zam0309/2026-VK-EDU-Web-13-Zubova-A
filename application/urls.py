@@ -1,9 +1,19 @@
 from django.conf import settings
 from django.conf.urls.static import static
 from django.contrib import admin
+from django.contrib.staticfiles.views import serve
+from django.http import HttpResponse
+from django.template.loader import render_to_string
 from django.urls import include, path
 
+
+def bench(request):
+    return HttpResponse(render_to_string('core/sample.html', {'title': 'AskPupkin'}))
+
+
 urlpatterns = [
+    path('sample.html', serve, {'path': 'sample.html', 'insecure': True}),
+    path('bench/', bench),
     path('admin/', admin.site.urls),
     path('', include('core.urls')),
     path('', include('questions.urls')),

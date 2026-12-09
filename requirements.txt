@@ -15,3 +15,4 @@ django-redis>=5.4,<7
 celery-redbeat>=2.3,<3
 PyJWT>=2.10,<3
 requests>=2.32,<3
+gunicorn>=23,<27; sys_platform != "win32"
