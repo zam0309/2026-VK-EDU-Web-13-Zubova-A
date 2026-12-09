@@ -1,0 +1,9 @@
+{% for answer in page %}
+    {% include 'questions/includes/answer_card.html' %}
+{% empty %}
+    <p>Пока нет ни одного ответа к этому вопросу.</p>
+{% endfor %}
+{% if extra %}
+    {% include 'questions/includes/answer_card.html' with answer=extra %}
+{% endif %}
+{% include 'core/includes/pagination.html' %}
