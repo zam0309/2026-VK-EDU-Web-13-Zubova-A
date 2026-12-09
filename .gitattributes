@@ -1,0 +1,3 @@
+bench.sh text eol=lf
+core/static/sample.html text eol=lf
+core/templates/core/sample.html text eol=lf
